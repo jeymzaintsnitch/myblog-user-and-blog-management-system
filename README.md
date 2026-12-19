@@ -1,6 +1,6 @@
 # MyBlog: User and Blog Management System
 
-Backend REST API for the MyBlog activity.
+A full-stack web application for managing users, blogs, comments, categories, tags, and Trash through a frontend interface and Spring Boot REST API.
 
 ## Stack
 
