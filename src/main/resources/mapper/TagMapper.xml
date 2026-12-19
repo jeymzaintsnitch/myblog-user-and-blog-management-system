@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.taguig.pup.mapper.TagMapper">
+    <select id="findAll" resultType="com.taguig.pup.model.LookupRow">
+        SELECT id, name
+        FROM tags
+        ORDER BY name
+    </select>
+
+    <select id="findByBlogId" parameterType="long" resultType="com.taguig.pup.model.LookupRow">
+        SELECT t.id, t.name
+        FROM tags t
+        INNER JOIN blog_tag bt ON bt.tag_id = t.id
+        WHERE bt.blog_id = #{blogId}
+        ORDER BY t.name
+    </select>
+
+    <select id="countExisting" resultType="long">
+        SELECT COUNT(*)
+        FROM tags
+        WHERE id IN
+        <foreach collection="tagIds" item="tagId" open="(" separator="," close=")">
+            #{tagId}
+        </foreach>
+    </select>
+
+    <insert id="insertBlogTags">
+        INSERT INTO blog_tag (blog_id, tag_id)
+        VALUES
+        <foreach collection="tagIds" item="tagId" separator=",">
+            (#{blogId}, #{tagId})
+        </foreach>
+    </insert>
+
+    <delete id="deleteBlogTags" parameterType="long">
+        DELETE FROM blog_tag
+        WHERE blog_id = #{blogId}
+    </delete>
+</mapper>

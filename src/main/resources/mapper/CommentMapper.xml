@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.taguig.pup.mapper.CommentMapper">
+    <select id="findByBlogId" parameterType="long" resultType="com.taguig.pup.model.CommentRow">
+        SELECT c.id,
+               c.blog_id,
+               c.user_id,
+               u.name AS commenter_name,
+               c.body,
+               c.created_at
+        FROM comments c
+        INNER JOIN users u ON u.id = c.user_id
+        WHERE c.blog_id = #{blogId}
+        ORDER BY c.created_at DESC, c.id DESC
+    </select>
+
+    <select id="findById" parameterType="long" resultType="com.taguig.pup.model.CommentRow">
+        SELECT c.id,
+               c.blog_id,
+               c.user_id,
+               u.name AS commenter_name,
+               c.body,
+               c.created_at
+        FROM comments c
+        INNER JOIN users u ON u.id = c.user_id
+        WHERE c.id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.taguig.pup.model.CommentWriteModel"
+            useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO comments (blog_id, user_id, body)
+        VALUES (#{blogId}, #{userId}, #{body})
+    </insert>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM comments
+        WHERE id = #{id}
+    </delete>
+</mapper>
